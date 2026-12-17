@@ -14,9 +14,9 @@ let io;
 
 const initializeSocket = (server) => {
   const allowedOrigins = [
-    'https://cmcloud.online',
-    'https://deploydojo.cmcloud.online',
-    'https://www.cmcloud.online',
+    'https://deploydojo.online',
+    'https://deploydojo.online',
+    'https://www.deploydojo.online',
     'http://localhost:3000',
     'http://localhost:3001',
     'http://127.0.0.1:3000'

@@ -1,6 +1,6 @@
 const express = require('express');
 const DevOpsDocController = require('../controllers/devOpsDocController');
-const { auth } = require('../middleware/auth');
+const { auth, adminAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -10,8 +10,8 @@ router.get('/categories', DevOpsDocController.getCategories);
 router.get('/technologies', DevOpsDocController.getTechnologies);
 router.get('/:id', DevOpsDocController.getDocById);
 
-// Admin routes - require authentication
-router.use(auth);
+// Admin routes - require an admin account
+router.use(auth, adminAuth);
 
 router.post('/', DevOpsDocController.createDoc);
 router.put('/:id', DevOpsDocController.updateDoc);

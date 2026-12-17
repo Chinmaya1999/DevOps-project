@@ -16,7 +16,7 @@ Allow: /api/health
 Allow: /api/contact
 
 # Sitemap location
-Sitemap: https://cmcloud.online/sitemap.xml
+Sitemap: https://deploydojo.online/sitemap.xml
 
 # Crawl delay (optional, prevents overloading the server)
 Crawl-delay: 1

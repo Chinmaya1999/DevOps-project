@@ -50,6 +50,8 @@ const DevOpsDocDetail: React.FC = () => {
     iac: 'bg-gradient-to-r from-orange-500 to-orange-600 text-white',
     monitoring: 'bg-gradient-to-r from-red-500 to-rose-600 text-white',
     security: 'bg-gradient-to-r from-amber-500 to-yellow-600 text-white',
+    linux: 'bg-gradient-to-r from-slate-700 to-slate-900 text-white',
+    cloud: 'bg-gradient-to-r from-sky-500 to-cyan-600 text-white',
     other: 'bg-gradient-to-r from-gray-500 to-gray-600 text-white'
   }
 

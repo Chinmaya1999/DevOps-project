@@ -22,7 +22,7 @@ const devOpsDocSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['cicd', 'containerization', 'orchestration', 'iac', 'monitoring', 'security', 'other'],
+    enum: ['cicd', 'containerization', 'orchestration', 'iac', 'monitoring', 'security', 'linux', 'cloud', 'other'],
     default: 'other'
   },
   version: {

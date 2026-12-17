@@ -45,6 +45,7 @@ const Features = lazy(() => import('./pages/Features/Features'))
 const Pricing = lazy(() => import('./pages/Pricing/Pricing'))
 const About = lazy(() => import('./pages/About/About'))
 const Chat = lazy(() => import('./pages/Chat/Chat'))
+const News = lazy(() => import('./pages/News/News'))
 const BlogList = lazy(() => import('./pages/Blog/BlogList'))
 const CreateBlog = lazy(() => import('./pages/Blog/CreateBlog'))
 const BlogDetail = lazy(() => import('./pages/Blog/BlogDetail'))
@@ -129,6 +130,7 @@ function App() {
         <Route path="deployments" element={<Deployments />} />
         <Route path="payment" element={<Payment />} />
         <Route path="payment/status" element={<PaymentStatus />} />
+        <Route path="news" element={<News />} />
         <Route path="blogs" element={<BlogList />} />
         <Route path="blogs/create" element={<CreateBlog />} />
         <Route path="blogs/:id" element={<BlogDetail />} />

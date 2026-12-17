@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # One-time setup of a fresh Amazon Linux 2023 server for DeployDojo.
 # Installs Docker, Nginx and Certbot, adds swap, and wires up the reverse proxy for:
-#   deploydojo.cmcloud.online -> frontend container (127.0.0.1:3000)
-#   api.cmcloud.online        -> backend container  (127.0.0.1:5001, incl. WebSockets)
-#   cmcloud.online / www      -> redirect to deploydojo.cmcloud.online
+#   deploydojo.online -> frontend container (127.0.0.1:3000)
+#   api.deploydojo.online        -> backend container  (127.0.0.1:5001, incl. WebSockets)
+#   www.deploydojo.online -> redirect to deploydojo.online
 # Safe to run again.   Usage:  sudo bash server-setup.sh you@example.com
 set -euo pipefail
 
 EMAIL="${1:?usage: sudo bash server-setup.sh you@example.com}"
-APP_HOST="deploydojo.cmcloud.online"
-API_HOST="api.cmcloud.online"
-OLD_HOSTS="cmcloud.online www.cmcloud.online"
+APP_HOST="deploydojo.online"
+API_HOST="api.deploydojo.online"
+OLD_HOSTS="www.deploydojo.online"
 
 echo "==> Packages"
 dnf -y install docker nginx python3 augeas-libs >/dev/null

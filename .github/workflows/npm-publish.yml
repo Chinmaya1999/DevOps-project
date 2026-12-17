@@ -140,8 +140,8 @@ jobs:
             echo "DATA_ENCRYPTION_KEY=$DATA_ENCRYPTION_KEY"
             echo "NODE_ENV=production"
             echo "TRUST_PROXY=1"
-            echo "FRONTEND_URL=https://deploydojo.cmcloud.online"
-            echo "API_PUBLIC_URL=https://api.cmcloud.online"
+            echo "FRONTEND_URL=https://deploydojo.online"
+            echo "API_PUBLIC_URL=https://api.deploydojo.online"
             echo "COOKIE_SECURE=true"
             # Online payments (optional): enabled only when both repository secrets exist
             if [ -n "$CASHFREE_APP_ID" ] && [ -n "$CASHFREE_SECRET_KEY" ]; then
@@ -188,8 +188,8 @@ jobs:
             PREV_BACKEND=$(sudo docker inspect -f '{{.Image}}' backend 2>/dev/null || true)
             PREV_FRONTEND=$(sudo docker inspect -f '{{.Image}}' frontend 2>/dev/null || true)
 
-            start_backend() { sudo docker run -d --name backend --restart unless-stopped -p 5001:5001 --env-file "$HOME/app-env/backend.env" "$1"; }
-            start_frontend() { sudo docker run -d --name frontend --restart unless-stopped -p 3000:80 "$1"; }
+            start_backend() { sudo docker run -d --name backend --restart unless-stopped -p 127.0.0.1:5001:5001 -v app-uploads:/app/uploads --env-file "$HOME/app-env/backend.env" "$1"; }
+            start_frontend() { sudo docker run -d --name frontend --restart unless-stopped -p 127.0.0.1:3000:80 "$1"; }
 
             # 4. Swap containers
             sudo docker rm -f backend frontend >/dev/null 2>&1 || true

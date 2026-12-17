@@ -29,6 +29,7 @@ const DevOpsDocs: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
+  const [docType, setDocType] = useState('')
   const [categories, setCategories] = useState<string[]>([])
   const [technologies, setTechnologies] = useState<string[]>([])
 
@@ -39,6 +40,8 @@ const DevOpsDocs: React.FC = () => {
     iac: 'bg-gradient-to-r from-orange-500 to-orange-600 text-white',
     monitoring: 'bg-gradient-to-r from-red-500 to-rose-600 text-white',
     security: 'bg-gradient-to-r from-amber-500 to-yellow-600 text-white',
+    linux: 'bg-gradient-to-r from-slate-700 to-slate-900 text-white',
+    cloud: 'bg-gradient-to-r from-sky-500 to-cyan-600 text-white',
     other: 'bg-gradient-to-r from-gray-500 to-gray-600 text-white'
   }
 
@@ -80,8 +83,12 @@ const DevOpsDocs: React.FC = () => {
       filtered = filtered.filter(doc => doc.difficulty === selectedDifficulty)
     }
 
+    if (docType) {
+      filtered = filtered.filter(doc => !!doc.isErrorDoc === (docType === 'fix'))
+    }
+
     setFilteredDocs(filtered)
-  }, [docs, searchTerm, selectedCategory, selectedDifficulty])
+  }, [docs, searchTerm, selectedCategory, selectedDifficulty, docType])
 
   const fetchDocs = async () => {
     try {
@@ -182,7 +189,7 @@ const DevOpsDocs: React.FC = () => {
 
             <div>
               <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">
-                Difficulty Level1
+                Difficulty Level
               </label>
               <select
                 value={selectedDifficulty}
@@ -216,6 +223,13 @@ const DevOpsDocs: React.FC = () => {
               </select>
             </div>
           </div>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
+          {[['', 'All documents'], ['guide', 'Guides'], ['fix', 'Troubleshooting']].map(([value, label]) => (
+            <button key={value} onClick={() => setDocType(value)} aria-pressed={docType === value}
+              className={docType === value ? 'btn-primary' : 'btn-secondary'}>{label}</button>
+          ))}
         </div>
 
         {/* Enhanced Documentation Cards */}
@@ -323,6 +337,7 @@ const DevOpsDocs: React.FC = () => {
                 setSearchTerm('')
                 setSelectedCategory('')
                 setSelectedDifficulty('')
+                setDocType('')
               }}
               className="btn-secondary"
             >

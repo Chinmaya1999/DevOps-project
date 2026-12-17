@@ -50,7 +50,7 @@ const sendWelcomeEmail = async (email, username) => {
             </div>
             
             <div style="text-align: center; margin: 35px 0;">
-              <a href="https://cmcloud.online/dashboard" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);">
+              <a href="https://deploydojo.online/dashboard" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);">
                 Get Started Now →
               </a>
             </div>
@@ -167,7 +167,7 @@ const sendOTPEmail = async (email, username, otp) => {
 // Send verification email
 const sendVerificationEmail = async (email, username, token) => {
   try {
-    const verificationUrl = `https://cmcloud.online/verify-email?token=${token}`;
+    const verificationUrl = `https://deploydojo.online/verify-email?token=${token}`;
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
@@ -671,7 +671,7 @@ const forgotPassword = async (req, res) => {
     await user.save();
 
     // Send password reset email
-    const resetUrl = `https://cmcloud.online/reset-password?token=${resetToken}`;
+    const resetUrl = `https://deploydojo.online/reset-password?token=${resetToken}`;
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,

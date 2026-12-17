@@ -9,7 +9,7 @@ const sampleDocs = [
     content: `# Jenkins Setup Guide
 
 ## Prerequisites
-- Java 8 or higher installed
+- Java 21 installed
 - At least 2GB RAM
 - 10GB disk space
 - Ubuntu/Debian/CentOS/RHEL
@@ -19,13 +19,13 @@ const sampleDocs = [
 ### 1. Install Java
 \`\`\`bash
 sudo apt update
-sudo apt install openjdk-11-jdk
+sudo apt install fontconfig openjdk-21-jre
 \`\`\`
 
 ### 2. Add Jenkins Repository
 \`\`\`bash
-wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
-echo deb https://pkg.jenkins.io/debian-stable binary/ | sudo tee /etc/apt/sources.list.d/jenkins.list
+# Copy the current repository key and source lines from
+# https://www.jenkins.io/doc/book/installing/linux/
 \`\`\`
 
 ### 3. Install Jenkins

@@ -471,7 +471,7 @@ router.post('/cashfree/order', auth, limiters.checkout, async (req, res) => {
       status: 'pending',
     });
 
-    const frontend = (process.env.FRONTEND_URL || 'https://cmcloud.online').replace(/\/$/, '');
+    const frontend = (process.env.FRONTEND_URL || 'https://deploydojo.online').replace(/\/$/, '');
     const api = (process.env.API_PUBLIC_URL || '').replace(/\/$/, '');
     let order;
     try {

@@ -6,7 +6,8 @@ class DevOpsDocController {
     try {
       const { category, technology, difficulty } = req.query;
       
-      let filter = { isActive: true };
+      // The admin route also lists hidden docs
+      let filter = req.baseUrl.startsWith('/api/admin') ? {} : { isActive: true };
       
       if (category) filter.category = category;
       if (technology) filter.technology = new RegExp(escapeRegex(technology), 'i');

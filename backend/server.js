@@ -61,13 +61,13 @@ app.use(helmet({
 
 // CORS configuration - Allow multiple origins
 const allowedOrigins = [
-  'https://cmcloud.online',
-  'https://deploydojo.cmcloud.online',
-  'https://www.cmcloud.online',
+  'https://deploydojo.online',
+  'https://deploydojo.online',
+  'https://www.deploydojo.online',
   'http://localhost:3000',
   'http://localhost:3001',
   'http://127.0.0.1:3000',
-  'https://api.cmcloud.online',
+  'https://api.deploydojo.online',
   'http://localhost:5001'
 ];
 
@@ -176,10 +176,16 @@ app.use('/api/payment', paymentRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/blogs', blogRoutes);
+app.use('/api/news', require('./routes/news'));
 app.use('/api/cost-analysis', auth, requireFeature('costAnalysis'), costAnalysisRoutes);
 app.use('/api/tools', toolsRoutes);
 app.use('/api/learn', learnRoutes);
 app.use('/api/sandbox', sandboxRoutes);
+
+// Daily DevOps news: fetched once the database is up, then every 6 hours
+if (process.env.NODE_ENV !== 'test' && process.env.NEWS_FEED_ENABLED !== 'false') {
+  require('mongoose').connection.once('open', require('./services/newsFeed').startNewsSchedule);
+}
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

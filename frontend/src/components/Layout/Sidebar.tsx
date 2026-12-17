@@ -29,8 +29,7 @@ import {
   Crown,
   Sparkles,
   Workflow,
-  TerminalSquare,
-} from 'lucide-react'
+  TerminalSquare, Newspaper } from 'lucide-react'
 import Logo from '../UI/Logo'
 
 interface NavItem {
@@ -91,6 +90,7 @@ const GROUPS: NavGroup[] = [
       { name: 'Learn DevOps', href: '/learn', icon: GraduationCap },
       { name: 'DevOps Docs', href: '/devops-docs', icon: BookOpen },
       { name: 'Roadmap', href: '/roadmap', icon: Map },
+      { name: 'DevOps News', href: '/news', icon: Newspaper },
       { name: 'Blog', href: '/blogs', icon: FileText },
       { name: 'My Blogs', href: '/blogs/my-blogs', icon: PenLine },
       { name: 'Collaboration Hub', href: '/chat', icon: MessageSquare },

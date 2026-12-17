@@ -37,6 +37,12 @@ interface DevOpsDoc {
   author: string
   isActive: boolean
   lastUpdated?: string
+  isErrorDoc?: boolean
+  errorType?: string
+  severity?: string
+  symptoms?: string[]
+  rootCause?: string
+  solution?: string
 }
 
 interface TerraformTemplate {
@@ -112,6 +118,8 @@ const Admin: React.FC = () => {
     { value: 'iac', label: 'Infrastructure as Code' },
     { value: 'monitoring', label: 'Monitoring' },
     { value: 'security', label: 'Security' },
+    { value: 'linux', label: 'Linux' },
+    { value: 'cloud', label: 'Cloud' },
     { value: 'other', label: 'Other' }
   ]
 
@@ -700,6 +708,36 @@ const Admin: React.FC = () => {
                   className="w-full px-3 py-2 border border-secondary-300 dark:border-secondary-600 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 dark:bg-secondary-700 dark:text-secondary-100"
                   placeholder="Docker installed&#10;Basic command line knowledge"
                 />
+              </div>
+
+              <div className="space-y-4 rounded-md border border-secondary-300 dark:border-secondary-600 p-4">
+                <label className="flex items-center gap-2 text-sm font-medium">
+                  <input type="checkbox" checked={!!formData.isErrorDoc} onChange={(e) => setFormData(prev => ({ ...prev, isErrorDoc: e.target.checked }))} />
+                  This is a troubleshooting document
+                </label>
+                {formData.isErrorDoc && (
+                  <div className="grid gap-4">
+                    <label className="block text-sm font-medium">Severity
+                      <select value={formData.severity || 'medium'} onChange={(e) => setFormData(prev => ({ ...prev, severity: e.target.value }))} className="input">
+                        {['low', 'medium', 'high', 'critical'].map(v => <option key={v} value={v}>{v}</option>)}
+                      </select>
+                    </label>
+                    <label className="block text-sm font-medium">Problem type
+                      <select value={formData.errorType || 'other'} onChange={(e) => setFormData(prev => ({ ...prev, errorType: e.target.value }))} className="input">
+                        {['configuration', 'runtime', 'network', 'security', 'performance', 'deployment', 'other'].map(v => <option key={v} value={v}>{v}</option>)}
+                      </select>
+                    </label>
+                    <label className="block text-sm font-medium">Symptoms (one per line)
+                      <textarea rows={3} value={(formData.symptoms || []).join('\n')} onChange={(e) => setFormData(prev => ({ ...prev, symptoms: e.target.value.split('\n') }))} className="input" />
+                    </label>
+                    <label className="block text-sm font-medium">Root cause
+                      <textarea rows={3} value={formData.rootCause || ''} onChange={(e) => setFormData(prev => ({ ...prev, rootCause: e.target.value }))} className="input" />
+                    </label>
+                    <label className="block text-sm font-medium">Solution summary
+                      <textarea rows={3} value={formData.solution || ''} onChange={(e) => setFormData(prev => ({ ...prev, solution: e.target.value }))} className="input" />
+                    </label>
+                  </div>
+                )}
               </div>
 
               <div>
